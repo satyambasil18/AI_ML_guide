@@ -175,3 +175,10 @@ main{overflow-x:clip}
 @media(max-width:940px){.hub .top{grid-template-columns:1fr;min-height:0;padding-top:18px}.plist{grid-template-columns:1fr}.same,.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ringbox{height:370px}.rg{zoom:.78}.plist a{grid-template-columns:44px 1fr;padding:14px 4px}.plist i{width:44px;height:44px}.plist .pg{grid-column:2;text-align:left}.hub .brand span{display:inline}}
 @media(max-width:380px){.four{grid-template-columns:1fr}}
+
+/* ---- answers hidden until asked ---- */
+.quiz .q:not(.seen) .ans{display:none}.quiz .q:not(.seen) .ans:before{content:none}
+.va{border-color:var(--blue);color:var(--blue);margin-bottom:4px}.va:hover{background:color-mix(in srgb,var(--blue) 10%,var(--mix));border-color:var(--blue)}.seen .va{margin-bottom:14px;border-color:var(--line);color:var(--ink2)}
+.opts li.yes:after{content:"Correct, well done"!important}
+.pk-a{border:0;background:none;color:var(--blue);font-weight:600;padding:4px 0;cursor:pointer;text-decoration:underline}.pk-t{display:none}.open>.pk-a{display:none}.open>.pk-t{display:inline}
+@media print{.quiz .q .ans,.pk-t{display:block!important}.va,.pk-a{display:none!important}}

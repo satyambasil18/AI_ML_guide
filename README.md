@@ -17,6 +17,6 @@ Static site with no build step and no dependencies. Open `index.html` or serve t
 | `quick-suite/` | AWS Quick | 18 | 49 |
 | `gemini-enterprise/` | Gemini Enterprise | 18 | 49 |
 
-Shortcuts: `/` search, `f` flashcards, `s` scorecard, `z` quiz, `d` dark or light, `n` next chapter, `p` previous chapter.
+Shortcuts: `/` search, `f` flashcards, `s` scorecard, `z` show or hide all answers, `d` dark or light, `n` next chapter, `p` previous chapter.
 
 Progress is saved in your browser only. Prices, limits, exams and product names change often; check the vendor's current documentation. This is an independent study guide. It is not made or approved by any vendor named here, and all product names belong to their owners.
