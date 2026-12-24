@@ -45,6 +45,14 @@ $$('section.chap').forEach(function(ch){
   idx.push({id:h.id,t:h.textContent.trim(),x:(sec.textContent||'').replace(/\s+/g,' ').slice(0,600),c:'Chapter '+num+', '+cn})});
  $$('.q',ch).forEach(function(q){idx.push({id:q.id,t:$('h4',q).textContent.trim(),x:($('h4',q).textContent+' '+$('.scn',q).textContent+' '+$$('.opts li',q).map(function(l){return l.textContent}).join(', ')).replace(/\s+/g,' '),c:'Chapter '+num+', question '+$('.qb',q).textContent.slice(1)})});
 });
+/* service directory: filter and search entries */
+$$('tr.svc').forEach(function(r){idx.push({id:r.id,t:$('b',r).textContent,x:r.textContent.replace(/\s+/g,' '),c:'Service: '+r.lastElementChild.firstChild.textContent})});
+(function(){var i=$('#svcq');if(!i)return;var R=$$('tr.svc'),box=$('.svcb'),n=$('.svcn'),pick='all',S=[['all','All'],['ok','Can propose'],['preview','Preview'],['old','Do not propose']];
+function grp(s){return s==='live'||s==='new'?'ok':s==='preview'?'preview':'old'}
+S.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=s[1];b.setAttribute('aria-pressed',s[0]==='all');b.addEventListener('click',function(){pick=s[0];$$('.btn',box).forEach(function(x){x.setAttribute('aria-pressed',x===b)});up()});box.appendChild(b)});
+function up(){var w=i.value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=0;R.forEach(function(r){var sec=r.closest('.sec'),t=(r.textContent+' '+$('h3',sec).textContent).toLowerCase(),ok=(pick==='all'||grp(r.dataset.st)===pick)&&w.every(function(k){return t.indexOf(k)>-1});r.hidden=!ok;if(ok)c++});
+ var on=w.length||pick!=='all';$$('.sec',i.closest('.chap')).forEach(function(s){if(s.contains(i))return;var a=$$('tr.svc',s);s.hidden=on&&!a.some(function(r){return !r.hidden});});n.textContent=c?c+' of '+R.length+' services shown':'No service matches. Try a shorter word or another label.'}
+i.addEventListener('input',up);up();window.svcReset=function(){i.value='';$('.btn',box).click()}})();
 function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function search(){
  var q=$('#sbox').value.trim().toLowerCase(),out=$('#sres');
@@ -123,8 +131,8 @@ function show(ch){if(ch===cur)return;cur=ch;home.hidden=!!ch;chaps.forEach(funct
   $$('.sec>h3',ch).concat($$('.qg-h h3',ch).slice(0,1)).forEach(function(h){if(!h.id)h.id='x'+ch.id;var l=document.createElement('a');l.href='#'+h.id;l.textContent=h.textContent;d.appendChild(l);secs.push([h,l])});a.after(d);a.scrollIntoView({block:'nearest'});document.title=$('h2',ch).textContent+' | '+(window.PLAT&&PLAT.title||'Google Cloud AI Handbook')+''}else document.title=''+(window.PLAT&&PLAT.title||'Google Cloud AI Handbook')+''}
 var ALT={map:'start',start:'map',adk:'build',build:'adk',train:'ml',deploy:'ml',pipe:'ml',choose:'ml',ml:'choose',api:'blocks',obs:'arch'};
 function slug(id){if(!id||id.indexOf('to-'))return id;var s=id.slice(3),c=CH[s]||CH[ALT[s]]||(/^(ml|train|deploy|pipe|choose)$/.test(s)&&CH.dl);return c?c.id:'home'}
-function go(id,push){id=slug(id);var el=id&&document.getElementById(id),ch=el&&el.closest('section.chap');if(id&&!el&&id!=='home')return;document.body.classList.remove('menu');
- function run(){show(ch||null);if(el&&ch&&el!==ch){el.scrollIntoView({block:'start'});var q=el.closest('.q');if(q){q.classList.remove('flash');void q.offsetWidth;q.classList.add('flash')}}else if(el&&!ch&&el!==home)el.scrollIntoView();else scrollTo(0,0);read()}
+function go(id,push){id=slug(id);if(id&&id.indexOf('svc-')===0){var sr=document.getElementById(id);if(sr&&sr.hidden)svcReset()}var el=id&&document.getElementById(id),ch=el&&el.closest('section.chap');if(id&&!el&&id!=='home')return;document.body.classList.remove('menu');
+ function run(){show(ch||null);if(el&&ch&&el!==ch){el.scrollIntoView({block:'start'});var q=el.closest('.q,.svc');if(q){q.classList.remove('flash');void q.offsetWidth;q.classList.add('flash')}}else if(el&&!ch&&el!==home)el.scrollIntoView();else scrollTo(0,0);read()}
  if(push)try{history.pushState(null,'','#'+(id||'home'))}catch(e){}
  if(document.startViewTransition&&HB.motion&&(ch||null)!==cur&&push)document.startViewTransition(run);else run()}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();go(a.getAttribute('href').slice(1),true)});
